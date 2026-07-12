@@ -63,7 +63,7 @@ jobs:
 
     services:
       postgres:
-        image: postgres:18.3
+        image: postgres:18.4
         ports:
           - 5432:5432
         env:
@@ -76,29 +76,29 @@ jobs:
           --health-timeout 5s
           --health-retries 5
       redis:
-        image: redis:8.6-alpine
+        image: redis:8.8-alpine
         ports:
           - 6379:6379
       mongo:
-        image: mongo:8.3.2
+        image: mongo:8.3.4
         ports:
           - 27017:27017
       planetscale:
-        image: mysql:9.7.0
+        image: mysql:9.7.1
         ports:
           - 3308:3306
         env:
           MYSQL_DATABASE: mysql
           MYSQL_ROOT_PASSWORD: mysql
       mysql:
-        image: mysql:9.7.0
+        image: mysql:9.7.1
         ports:
           - 3307:3306
         env:
           MYSQL_DATABASE: mysql
           MYSQL_ROOT_PASSWORD: mysql
       maria:
-        image: mariadb:12.2.2
+        image: mariadb:12.3.2
         ports:
           - 3306:3306
         env:
@@ -138,7 +138,7 @@ jobs:
           check-latest: true
       - name: Run docker-compose up
         id: docker_compose
-        uses: isbang/compose-action@v2.6.0
+        uses: isbang/compose-action@v3.0.0
         with:
           compose-file: './_dev/docker-compose-cockroachdb.yml'
       - run: node -v
