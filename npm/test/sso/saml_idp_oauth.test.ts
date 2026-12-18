@@ -369,6 +369,7 @@ tap.test('samlResponse()', async (t) => {
 
     const stubValidate = sinon.stub(saml, 'validate').resolves({
       audience: '',
+      audiences: [''],
       claims: {
         id: '123',
       },
@@ -576,6 +577,7 @@ tap.test('token()', async (t) => {
 
         const stubValidate = sinon.stub(saml, 'validate').resolves({
           audience: '',
+          audiences: [''],
           claims: {
             id: '123',
             custom_attribute: 'custom_attribute',
@@ -635,6 +637,7 @@ tap.test('token()', async (t) => {
         const stubimportJWTPublicKey = sinon.stub(utils, 'importJWTPublicKey').resolves(keyPair.publicKey);
         const stubValidate = sinon.stub(saml, 'validate').resolves({
           audience: '',
+          audiences: [''],
           claims: {
             id: 'id',
             firstName: 'john',
@@ -709,6 +712,7 @@ tap.test('token()', async (t) => {
         // const stubLoadJWSPrivateKey = sinon.stub(utils, 'loadJWSPrivateKey').resolves(keyPair.privateKey);
         const stubValidate = sinon.stub(saml, 'validate').resolves({
           audience: '',
+          audiences: [''],
           claims: { id: 'id', firstName: 'john', lastName: 'doe', email: 'johndoe@example.com' },
           issuer: '',
           sessionIndex: '',
@@ -766,6 +770,7 @@ tap.test('IdP initiated flow', async (t) => {
     };
     const stubValidate = sinon.stub(saml, 'validate').resolves({
       audience: '',
+      audiences: [''],
       claims: { id: 'id', firstName: 'john', lastName: 'doe', email: 'johndoe@example.com' },
       issuer: '',
       sessionIndex: '',
@@ -797,6 +802,7 @@ tap.test('IdP initiated flow', async (t) => {
     };
     const stubValidate = sinon.stub(saml, 'validate').resolves({
       audience: '',
+      audiences: [''],
       claims: { id: 'id', firstName: 'john', lastName: 'doe', email: 'johndoe@example.com' },
       issuer: '',
       sessionIndex: '',
@@ -828,6 +834,7 @@ tap.test('IdP initiated flow', async (t) => {
     };
     const stubValidate = sinon.stub(saml, 'validate').resolves({
       audience: '',
+      audiences: [''],
       claims: { id: 'id', firstName: 'john', lastName: 'doe', email: 'johndoe@example.com' },
       issuer: '',
       sessionIndex: '',
@@ -864,6 +871,7 @@ tap.test('IdP initiated flow', async (t) => {
     };
     const stubValidate = sinon.stub(saml, 'validate').resolves({
       audience: '',
+      audiences: [''],
       claims: { id: 'id', firstName: 'john', lastName: 'doe', email: 'johndoe@example.com' },
       issuer: '',
       sessionIndex: '',

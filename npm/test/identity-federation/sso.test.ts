@@ -120,6 +120,7 @@ tap.test('Federated SAML flow', async (t) => {
     t.test('Should be able to accept SAML Response from IdP and generate SAML Response for SP', async (t) => {
       const stubValidate = sinon.stub(saml, 'validate').resolves({
         audience: 'https://saml.boxyhq.com',
+        audiences: ['https://saml.boxyhq.com'],
         claims: {
           id: '00u3e3cmpdDydXdzV5d7',
           email: 'kiran@boxyhq.com',
@@ -222,6 +223,7 @@ tap.test('Federated SAML flow with ttlInMinutes', async (t) => {
     // Stub validate and spy on createSAMLResponse
     const stubValidate = sinon.stub(saml, 'validate').resolves({
       audience: 'https://saml.boxyhq.com',
+      audiences: ['https://saml.boxyhq.com'],
       claims: {
         id: '00u3e3cmpdDydXdzV5d7',
         email: 'kiran@boxyhq.com',
@@ -320,6 +322,7 @@ tap.test('Federated SAML flow without ttlInMinutes should pass undefined', async
     // Stub validate and spy on createSAMLResponse
     const stubValidate = sinon.stub(saml, 'validate').resolves({
       audience: 'https://saml.boxyhq.com',
+      audiences: ['https://saml.boxyhq.com'],
       claims: {
         id: '00u3e3cmpdDydXdzV5d7',
         email: 'kiran@boxyhq.com',
